@@ -306,7 +306,7 @@ class SecureCookieSessionInterface(SessionInterface):
 
         keys: list[str | bytes] = []
 
-        if fallbacks := app.config["SECRET_KEY_FALLBACKS"]:
+        if fallbacks := app.config.get("SECRET_KEY_FALLBACKS"):
             keys.extend(fallbacks)
 
         keys.append(app.secret_key)  # itsdangerous expects current key at top
